@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEARTHIZ Shop</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff0f6;
+      color: #333;
+    }
+    header {
+      background-color: #ffcce5;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #d63384;
+    }
+    nav {
+      background-color: #ffe6f0;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #d63384;
+      font-weight: bold;
+    }
+    section {
+      padding: 30px;
+      margin: 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #d63384;
+    }
+    button {
+      background-color: #ff66b2;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #d63384;
+    }
+    .cart, .order-list {
+      border: 1px solid #ff99cc;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff5f9;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    .price {
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HEARTHIZ</h1>
+    <p>Academic, Boosting, Editing & Social Media Services</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About Us</a>
+    <a href="#price-list">Price List</a>
+    <a href="#order-form">Order</a>
+    <a href="#order-list">Orders</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome to HEARTHIZ</h2>
+    <p>We offer affordable and reliable academic, boosting, editing, and social media account services. Cute, minimalist, and made with love!</p>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <div id="academic">
+      <h3>📘 Academic Services</h3>
+      <p>Assignments, tutoring, research help.</p>
+      <button onclick="addToCart('Academic Service', 200)">Add to Cart (₱200)</button>
+    </div>
+    <div id="boosting">
+      <h3>🎮 Boosting Services</h3>
+      <p>Game account boosting and rank improvements.</p>
+      <button onclick="addToCart('Boosting Service', 350)">Add to Cart (₱350)</button>
+    </div>
+    <div id="editing">
+      <h3>✏️ Editing Services</h3>
+      <p>Photo, video, and document editing.</p>
+      <button onclick="addToCart('Editing Service', 150)">Add to Cart (₱150)</button>
+    </div>
+    <div id="socialmedia">
+      <h3>📱 Social Media Accounts</h3>
+      <p>Account setup, branding, and management.</p>
+      <button onclick="addToCart('Social Media Service', 300)">Add to Cart (₱300)</button>
+    </div>
+  </section>
+
+  <section id="price-list">
+    <h2>Price List</h2>
+    <ul>
+      <li>Academic Service - ₱200</li>
+      <li>Boosting Service - ₱350</li>
+      <li>Editing Service - ₱150</li>
+      <li>Social Media Service - ₱300</li>
+    </ul>
+  </section>
+
+  <section class="cart">
+    <h2>🛒 Cart</h2>
+    <ul id="cart-items"></ul>
+    <p class="price">Total: ₱<span id="total">0</span></p>
+  </section>
+
+  <section id="order-form">
+    <h2>Place Order</h2>
+    <form onsubmit="placeOrder(event)">
+      <label for="buyer">Your Name:</label>
+      <input type="text" id="buyer" required>
+      <label for="payment">Payment Method:</label>
+      <select id="payment" required>
+        <option value="GCash">GCash</option>
+        <option value="PayPal">PayPal</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+      <button type="submit">Checkout</button>
+    </form>
+  </section>
+
+  <section id="order-list" class="order-list">
+    <h2>📋 Order List</h2>
+    <ul id="orders"></ul>
+  </section>
+
+  <section id="reviews">
+    <h2>Customer Reviews</h2>
+    <p>No reviews yet. Be the first!</p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>HEARTHIZ is your trusted service hub — providing help in academics, gaming, editing, and social media management.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Info</h2>
+    <p>Email: hearthizshop@gmail.com</p>
+    <p>Facebook: fb.com/hearthiz</p>
+    <p>Twitter: twitter.com/hearthiz</p>
+  </section>
+
+  <script>
+    let cart = [];
+    let orders = [];
+
+    function addToCart(service, price) {
+      cart.push({ service, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById('cart-items');
+      const total = document.getElementById('total');
+      cartItems.innerHTML = '';
+      let sum = 0;
+      cart.forEach((item, index) => {
+        sum += item.price;
+        cartItems.innerHTML += `<li>${item.service} - ₱${item.price} 
+          <button onclick="removeFromCart(${index})">Remove</button></li>`;
+      });
+      total.textContent = sum;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      const buyer = document.getElementById('buyer').value;
+      const payment = document.getElementById('payment').value;
+      if (cart.length === 0) {
+        alert('Cart is empty!');
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const order = {
+        buyer,
+        items: [...cart],
+        payment,
+        total
+      };
+      orders.push(order);
+      displayOrders();
+      cart = [];
+      updateCart();
+      e.target.reset();
+      alert('Order placed successfully!');
+    }
+
+    function displayOrders() {
+      const orderList = document.getElementById('orders');
+      orderList.innerHTML = '';
+      orders.forEach(order => {
+        const items = order.items.map(i => i.service).join(', ');
+        orderList.innerHTML += `<li><strong>${order.buyer}</strong> ordered [${items}] - 
+          Payment: ${order.payment} - Total: ₱${order.total}</li>`;
+      });
+    }
+  </script>
+</body>
+</html>
